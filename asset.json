@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "smoke",
+  "title": "Smoke",
+  "description": "Adjustable smoke for Blender that rises, curls and drifts, with no simulation.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/smoke",
+  "tags": [
+    "animated",
+    "campfire",
+    "chimney",
+    "fire",
+    "smoke",
+    "volume"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
