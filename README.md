@@ -15,9 +15,9 @@ Adjustable smoke for Blender that rises, curls and drifts, with no simulation.
 
 ## Quick start
 
-1. Append a ready-made piece from the Hero, Standard or Background file, or the **Smoke** object from `Smoke.blend`.
+1. Append the **Smoke** object from `Smoke.blend`.
 2. Press play.
-3. Change the settings in its Geometry Nodes modifier. They work on the ready-made pieces too.
+3. Change the settings in its Geometry Nodes modifier. [Common sizes](#common-sizes) has some to start from.
 
 Made and tested in Blender 5.3. **Older versions won't work,** because it uses new volume nodes.
 
@@ -45,7 +45,13 @@ Made and tested in Blender 5.3. **Older versions won't work,** because it uses n
 - **Don't animate Speed.** It changes the whole timeline, so the movement would jump.
 - **To make two look different,** change **Seed**.
 
-## Ready-made pieces
+## Common sizes
+
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "campfire-smoke:Hero"
+```
 
 ![Five kinds of smoke, from a thin wisp to a chimney](images/kinds.jpg)
 
@@ -57,7 +63,7 @@ Made and tested in Blender 5.3. **Older versions won't work,** because it uses n
 | Windy smoke | 3 m | A campfire in a strong breeze |
 | Chimney smoke | 7 m | A house in a light breeze |
 
-The names and origins match in every file, so you can swap one level for another. The shape stays the same too.
+The names and origins match at every level, so you can swap one level for another. The shape stays the same too.
 
 ## Over a fire
 
@@ -84,11 +90,11 @@ Smoke shows up best with light behind it, or against something dark.
 
 ![Hero, Standard and Background versions](images/detail-levels.jpg)
 
-| Level | File | Smallest detail | Time to calculate a frame |
-|---|---|---|---|
-| Hero | `Smoke - Hero.blend` | 10 mm | Under 1 second |
-| Standard | `Smoke - Standard.blend` | 22 mm | 0.1 seconds |
-| Background | `Smoke - Background.blend` | 55 mm | Too fast to notice |
+| Level | Smallest detail | Time to calculate a frame |
+||---|---|---|
+| Hero | 10 mm | Under 1 second |
+| Standard | 22 mm | 0.1 seconds |
+| Background | 55 mm | Too fast to notice |
 
 Those are for **Campfire smoke**, on the computer they were made on, and don't include rendering. Bigger pieces have bigger details.
 
@@ -96,13 +102,9 @@ Those are for **Campfire smoke**, on the computer they were made on, and don't i
 
 - **It doesn't react to anything.** Smoke passes through branches and roofs instead of going round them.
 
-## Rebuilding it
+## Changing the design
 
-The scripts that make these files are in `source`. From this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -123,4 +125,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.0:** first version

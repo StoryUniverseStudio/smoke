@@ -1,23 +1,132 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "smoke",
   "title": "Smoke",
   "description": "Adjustable smoke for Blender that rises, curls and drifts, with no simulation.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/smoke",
-  "tags": [
-    "animated",
-    "campfire",
-    "chimney",
-    "fire",
-    "smoke",
-    "volume"
-  ],
+  "tags": ["animated", "campfire", "chimney", "fire", "smoke", "volume"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "campfire-smoke", "name": "Campfire smoke", "offer": {"kind": "node_group", "name": "Smoke"}, "settings": {"Seed": 1}},
+    {
+      "id": "thin-smoke",
+      "name": "Thin smoke",
+      "offer": {"kind": "node_group", "name": "Smoke"},
+      "settings": {"Seed": 2, "Height": 1.8, "Width": 0.12, "Spread": 0.22, "Wisps": 1.0, "Thickness": 1.3}
+    },
+    {
+      "id": "thick-smoke",
+      "name": "Thick smoke",
+      "offer": {"kind": "node_group", "name": "Smoke"},
+      "settings": {"Seed": 3, "Height": 4.0, "Width": 0.4, "Spread": 0.35, "Wisps": 0.1, "Thickness": 2.5}
+    },
+    {
+      "id": "windy-smoke",
+      "name": "Windy smoke",
+      "offer": {"kind": "node_group", "name": "Smoke"},
+      "settings": {"Seed": 4, "Wind": 0.8, "Turbulence": 0.7}
+    },
+    {
+      "id": "chimney-smoke",
+      "name": "Chimney smoke",
+      "offer": {"kind": "node_group", "name": "Smoke"},
+      "settings": {"Seed": 5, "Height": 7.0, "Width": 0.3, "Spread": 0.28, "Wisps": 0.35, "Thickness": 1.6, "Wind": 0.35}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Smoke",
+        "kind": "node_group",
+        "file": "Smoke.blend",
+        "settings": [
+          {
+            "name": "Height",
+            "type": "number",
+            "unit": "m",
+            "default": 3.0,
+            "min": 0.1,
+            "max": 40.0,
+            "description": "Where the smoke has faded away"
+          },
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.3, "min": 0.01, "max": 10.0, "description": "Across the bottom"},
+          {
+            "name": "Spread",
+            "type": "number",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 2.0,
+            "description": "Extra width for each metre of height"
+          },
+          {
+            "name": "Wisps",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "From soft billows to thin, separate strands"
+          },
+          {"name": "Speed", "type": "number", "default": 1.0, "min": 0.0, "max": 5.0, "description": "1 is natural. Lower is slow motion"},
+          {
+            "name": "Turbulence",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How much the smoke curls"
+          },
+          {
+            "name": "Drift",
+            "type": "number",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 2.0,
+            "description": "How far the whole column wanders from side to side"
+          },
+          {
+            "name": "Wind",
+            "type": "number",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 4.0,
+            "description": "Leans the smoke towards +X. 1 is about 45 degrees"
+          },
+          {
+            "name": "Loop",
+            "type": "number",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 600.0,
+            "description": "Repeats exactly after this many seconds, divided by Speed. 0 never repeats"
+          },
+          {
+            "name": "Start time",
+            "type": "number",
+            "default": 0.0,
+            "min": -1000.0,
+            "max": 1000.0,
+            "description": "Seconds. Shows a different moment"
+          },
+          {"name": "Seed", "type": "integer", "default": 0, "min": 0, "max": 100000, "description": "Different smoke for each number"},
+          {"name": "Thickness", "type": "number", "default": 1.0, "min": 0.0, "max": 20.0, "description": "How dense the smoke is"},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Standard",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Size of the smallest details"
+          }
+        ],
+        "slots": ["Smoke"]
+      },
+      {"name": "Smoke", "kind": "object", "file": "Smoke.blend"}
+    ]
   }
 }
